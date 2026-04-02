@@ -1,0 +1,14 @@
+# Shorts Intelligence Analyzer — Dependencies
+# Run: pip install -r requirements.txt
+# Also install ffmpeg separately: https://ffmpeg.org/download.html
+
+flask
+yt-dlp
+openai-whisper
+scenedetect[opencv]
+librosa
+soundfile
+easyocr
+anthropic
+Pillow
+torch

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shorts Intelligence Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-mark" aria-hidden="true">&#9670;</div>
+      <div>
+        <h1 class="header-title">Shorts Intelligence Analyzer</h1>
+        <p class="header-sub">Deep competitive intelligence from YouTube Shorts</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Input Card -->
+    <section class="card" id="input-card">
+      <div class="field">
+        <label for="url">YouTube Shorts URL</label>
+        <input id="url" type="text" placeholder="https://youtube.com/shorts/..." spellcheck="false" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="key">Anthropic API Key</label>
+        <input id="key" type="password" placeholder="sk-ant-..." autocomplete="off">
+        <span class="field-hint">Optional &mdash; enables AI visual analysis of frames. Leave blank to skip.</span>
+      </div>
+      <button id="btn" class="btn">
+        <span id="btn-label">Analyze</span>
+        <span id="btn-spin" class="spinner" hidden></span>
+      </button>
+    </section>
+
+    <!-- Live Log -->
+    <section class="card log-card" id="log-card" hidden>
+      <div class="log-bar">
+        <span class="log-dot" id="log-dot"></span>
+        <span class="log-bar-title">Live Analysis Log</span>
+      </div>
+      <div class="log-body" id="log-body">
+        <span class="cursor" id="cursor">&#9608;</span>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="card result-card" id="result-card" hidden>
+      <h2 class="result-heading">Analysis Complete</h2>
+      <div class="metrics">
+        <div class="metric">
+          <span class="metric-val" id="m-cuts">&mdash;</span>
+          <span class="metric-lbl">Cuts Detected</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val" id="m-words">&mdash;</span>
+          <span class="metric-lbl">Words Transcribed</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val" id="m-frames">&mdash;</span>
+          <span class="metric-lbl">Frames Analyzed</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val" id="m-time">&mdash;</span>
+          <span class="metric-lbl">Processing Time</span>
+        </div>
+      </div>
+      <div class="dl-row">
+        <a class="dl-btn dl-primary" id="dl-json" href="#" download>Download JSON</a>
+        <a class="dl-btn dl-ghost" id="dl-txt" href="#" download>Download Summary</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
